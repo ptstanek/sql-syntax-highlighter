@@ -1,13 +1,23 @@
 <script lang="ts" setup>
-  import { ref } from 'vue';
-  import { KEYWORDS } from '../types/types';
-  const textmodel = ref(' ');
+import { ref } from "vue";
+import { SYNTAX } from "../types/types";
+const textmodel = ref(' ');
 
-  const highlight = (code: string): string => {
-    const highlighted: string = code.split(' ').map((word) => KEYWORDS.includes(word.toUpperCase()) ? '<span style="color: #4e42f5">' + word + '</span>' : word);
-    return highlighted.join(' ').concat('|'); // this bar is like a cursor
-  };
-
+// TODO: Clean this up somehow
+// TODO: More keywords
+// TODO: catching string literals ('') and highlighting the text in red.
+const highlight = (code: string): string => {
+  const highlighted: string = code
+    .split(" ")
+    .map((word) =>
+      SYNTAX.keywords.includes(word.toUpperCase())
+        ? '<span style="color: #4e42f5">' + word + "</span>"
+        : SYNTAX.functions.includes(word.toUpperCase().slice(0, word.indexOf('(')))
+          ? '<span style="color: #f542ef">' + word.slice(0, word.indexOf('(')) + "</span>" + word.slice(word.indexOf('('))
+          : word);
+ //   );
+  return highlighted.join(" ").concat("|"); // this bar is like a cursor
+};
 </script>
 
 <template>
@@ -22,8 +32,17 @@
 
     <v-main>
       <v-container>
-        <p class="font-mono" style="position: absolute; user-select: none" v-html="highlight(textmodel)"></p>
-        <textarea v-model="textmodel" class="elevation-1 w-full h-full font-mono" label="SQL" style="color: white; caret-colour: black"></textarea>
+        <p
+          class="font-mono"
+          style="position: absolute; user-select: none"
+          v-html="highlight(textmodel)"
+        ></p>
+        <textarea
+          v-model="textmodel"
+          class="elevation-1 w-full h-full font-mono"
+          label="SQL"
+          style="color: white; caret-colour: black"
+        ></textarea>
       </v-container>
     </v-main>
   </v-app>
