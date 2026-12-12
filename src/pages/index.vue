@@ -1,22 +1,34 @@
 <script lang="ts" setup>
-import { ref } from "vue";
-import { SYNTAX } from "../types/types";
-const textmodel = ref(' ');
+  import { ref } from 'vue';
+  import { SYNTAX } from '../types/types';
+  const textmodel = ref(' ');
 
-// TODO: Clean this up somehow
-// TODO: More keywords
-// TODO: catching string literals ('') and highlighting the text in red.
-const highlight = (code: string): string => {
-  const highlighted: string = code
-    .split(" ")
-    .map((word) =>
-      SYNTAX.keywords.includes(word.toUpperCase())
-        ? '<span style="color: #4e42f5">' + word + "</span>"
-        : SYNTAX.functions.includes(word.toUpperCase().slice(0, word.indexOf('(')))
-          ? '<span style="color: #f542ef">' + word.slice(0, word.indexOf('(')) + "</span>" + word.slice(word.indexOf('('))
-          : word);
- //   );
-  return highlighted.join(" ").concat("|"); // this bar is like a cursor
+  // TODO: Clean this up somehow
+  // TODO: More keywords
+  // TODO: catching string literals ('') and highlighting the text in red.
+  const highlight = (code: string): string => {
+    const split: string[] = code.split(' ');
+
+    const highlighted: string[] = split.map((word) => {
+      if (SYNTAX.keywords.includes(word.toUpperCase())) { // keywords
+        return '<span style="color: #4e42f5">' + word + '</span>';
+      } else if (SYNTAX.functions.includes(word.toUpperCase().slice(0, word.indexOf('(')))) { // functions
+        return '<span style="color: #f542ef">' + word.slice(0, word.indexOf('(')) + '</span>' + word.slice(word.indexOf('('));
+      } else {
+        return word;
+      }
+    });
+
+    // const highlighted: string = code
+    //   .split(" ")
+    //   .map((word) =>
+    //     SYNTAX.keywords.includes(word.toUpperCase())
+    //       ? '<span style="color: #4e42f5">' + word + "</span>"
+    //       : SYNTAX.functions.includes(word.toUpperCase().slice(0, word.indexOf('(')))
+    //         ? '<span style="color: #f542ef">' + word.slice(0, word.indexOf('(')) + "</span>" + word.slice(word.indexOf('('))
+    //         : word);
+    //   );
+    return highlighted.join(' ').concat('|'); // this bar is like a cursor
 };
 </script>
 
