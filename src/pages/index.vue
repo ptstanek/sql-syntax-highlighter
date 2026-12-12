@@ -9,13 +9,19 @@
   const highlight = (code: string): string => {
     const split: string[] = code.split(' ');
 
+    // split the word by (
+    // check each substring and see if it's in the functions list
+    // apply the styling to the words
+    // join the array into a string again
+
     const highlighted: string[] = split.map((word) => {
       if (SYNTAX.keywords.includes(word.toUpperCase())) { // keywords
         return '<span style="color: #4e42f5">' + word + '</span>';
-      } else if (SYNTAX.functions.includes(word.toUpperCase().slice(0, word.indexOf('(')))) { // functions
-        return '<span style="color: #f542ef">' + word.slice(0, word.indexOf('(')) + '</span>' + word.slice(word.indexOf('('));
       } else {
-        return word;
+        const subsplit: string[] = word.split(/\(/); // terrible work
+        return subsplit.map((s) => 
+          SYNTAX.functions.includes(s) ? s = '<span style="color: #f542ef">' + s + '</span>' : s
+        ).join('(');
       }
     });
 
